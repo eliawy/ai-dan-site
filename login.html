@@ -6,16 +6,17 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Can we clone Dan? · AI Dan Study</title>
 <style>
+/* STUDY_FONT */
 :root{color-scheme:light dark;--paper:light-dark(#f8f9fd,#0b1124);--ink:light-dark(#101833,#eff3ff);--blue:light-dark(#0028a5,#9fbaff);--muted:light-dark(#475473,#bcc8e6);--rule:light-dark(#c7cfe1,#414d6a);--accent:light-dark(#e95912,#ff995c)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Source Sans 3",system-ui,sans-serif}
 #cover{isolation:isolate;position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0 clamp(18px,5vw,90px);transition:opacity .27s,transform .27s}
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 header,footer,.brand,.meta,.access,button{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:12px}
 header{padding:clamp(16px,3.3vh,38px) 0;border-bottom:1px solid var(--rule)}
 .brand{gap:16px;font-size:15px;font-weight:600}
-.brand strong{font:700 28px/1 Georgia,serif;letter-spacing:-1px;color:var(--blue);border-right:1px solid var(--rule);padding-right:16px}
+.brand strong{font-size:28px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--blue);border-right:1px solid var(--rule);padding-right:16px}
 .meta{gap:18px;font-size:14px;color:var(--muted)}
 button{justify-content:center;cursor:pointer;font:inherit;background:none;color:inherit;border:none;padding:0;min-width:44px;min-height:44px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -28,19 +29,19 @@ main{margin:auto;width:100%;padding:clamp(32px,6vh,80px) 0;text-align:center}
 #tiles i:nth-child(5n+1):not(:first-child){margin-left:5px}
 #tiles i:nth-child(5n){background:var(--accent)}
 @keyframes arrive{from{opacity:0;transform:translateY(9px) rotate(30deg)}}
-.kicker{font-size:12px;letter-spacing:.22em;font-weight:750;color:var(--blue)}
-h1{font:normal clamp(3.3rem,6.7vw,7.2rem)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.059em;margin:20px auto 18px;text-wrap:balance}
-em{color:var(--blue);white-space:nowrap}
+.kicker{font-size:14px;letter-spacing:.15em;font-weight:700;color:var(--blue)}
+h1{font-size:clamp(44px,7vw,84px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:20px auto 18px;text-wrap:balance}
+h1 span{color:var(--blue);white-space:nowrap}
 p{margin:0}
-.lead{color:var(--muted);font-size:clamp(1rem,1.4vw,1.25rem);max-width:47ch;margin:auto;text-wrap:balance}
+.lead{color:var(--muted);font-size:clamp(18px,2vw,23px);font-weight:500;line-height:1.4;max-width:47ch;margin:auto;text-wrap:balance}
 form{max-width:370px;margin:clamp(24px,4.5vh,48px) auto 0;text-align:left}
-label{display:block;font-size:14px;font-weight:650;margin-bottom:7px}
+label{display:block;font-size:15px;font-weight:700;margin-bottom:7px}
 .field{position:relative}
 input,#go{border-radius:13px;font:inherit;width:100%;height:54px}
 input{background:light-dark(white,#151e36);color:inherit;padding:0 55px 0 16px;border:1px solid var(--rule)}
 input::placeholder{color:light-dark(#65718b,#a7b1cc)}
 #eye{position:absolute;inset:5px 5px 5px auto;color:var(--muted);border-radius:10px}
-#go{margin-top:12px;gap:12px;background:var(--blue);font-weight:650;color:light-dark(white,#0b1124);transition:filter .15s}
+#go{margin-top:12px;gap:12px;background:var(--blue);font-weight:700;color:light-dark(white,#0b1124);transition:filter .15s}
 #go:hover{filter:brightness(1.12)}
 #go:disabled{cursor:progress}
 #err{color:light-dark(#ad2914,#ffab96);font-size:14px}
@@ -53,7 +54,7 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);paddin
  .meta span{display:none}.brand{gap:10px;font-size:14px}.brand strong{font-size:24px;padding-right:10px}
  header{padding:10px 0}
  main{padding:30px 0}
- h1{font-size:clamp(45px,12vw,66px);max-width:9ch;margin:14px auto}
+ h1{font-size:clamp(45px,12vw,66px);max-width:10ch;margin:14px auto}
  .lead{max-width:33ch}
  #tiles{margin-bottom:14px}
  footer{flex-direction:column;gap:2px;text-align:center;font-size:13px;padding:14px 0}
@@ -74,7 +75,7 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);paddin
 <main>
   <div id="tiles" aria-hidden="true"></div>
   <div class="kicker">AI DAN STUDY</div>
-  <h1>Can we clone <em>Dan?</em></h1>
+  <h1>Can we clone <span>Dan?</span></h1>
   <p class="lead">How closely can AI reproduce a real person’s judgments?</p>
   <form id="f">
     <label for="pw">Study password</label>
