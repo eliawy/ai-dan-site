@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Can we clone Dan? · AI Dan Study</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f8f9fd,#0b1124);--ink:light-dark(#101833,#eff3ff);--blue:light-dark(#0028a5,#9fbaff);--muted:light-dark(#475473,#bcc8e6);--rule:light-dark(#c7cfe1,#414d6a);--accent:light-dark(#e95912,#ff995c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+#cover{isolation:isolate;position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0 clamp(18px,5vw,90px);transition:opacity .27s,transform .27s}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header,footer,.brand,.meta,.access,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px}
+header{padding:clamp(16px,3.3vh,38px) 0;border-bottom:1px solid var(--rule)}
+.brand{gap:16px;font-size:15px;font-weight:600}
+.brand strong{font:700 28px/1 Georgia,serif;letter-spacing:-1px;color:var(--blue);border-right:1px solid var(--rule);padding-right:16px}
+.meta{gap:18px;font-size:14px;color:var(--muted)}
+button{justify-content:center;cursor:pointer;font:inherit;background:none;color:inherit;border:none;padding:0;min-width:44px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#theme{border:1px solid var(--rule);border-radius:50%;color:var(--ink)}
+#theme:hover,#eye:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+main{margin:auto;width:100%;padding:clamp(32px,6vh,80px) 0;text-align:center}
+#tiles{display:flex;justify-content:center;gap:clamp(2px,.34vw,5px);margin-bottom:21px}
+#tiles i{width:clamp(5px,.58vw,9px);aspect-ratio:1;border-radius:2px;background:var(--blue);animation:arrive .6s both;animation-delay:calc(var(--i)*23ms)}
+#tiles i:nth-child(5n+1):not(:first-child){margin-left:5px}
+#tiles i:nth-child(5n){background:var(--accent)}
+@keyframes arrive{from{opacity:0;transform:translateY(9px) rotate(30deg)}}
+.kicker{font-size:12px;letter-spacing:.22em;font-weight:750;color:var(--blue)}
+h1{font:normal clamp(3.3rem,6.7vw,7.2rem)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.059em;margin:20px auto 18px;text-wrap:balance}
+em{color:var(--blue);white-space:nowrap}
+p{margin:0}
+.lead{color:var(--muted);font-size:clamp(1rem,1.4vw,1.25rem);max-width:47ch;margin:auto;text-wrap:balance}
+form{max-width:370px;margin:clamp(24px,4.5vh,48px) auto 0;text-align:left}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:7px}
+.field{position:relative}
+input,#go{border-radius:13px;font:inherit;width:100%;height:54px}
+input{background:light-dark(white,#151e36);color:inherit;padding:0 55px 0 16px;border:1px solid var(--rule)}
+input::placeholder{color:light-dark(#65718b,#a7b1cc)}
+#eye{position:absolute;inset:5px 5px 5px auto;color:var(--muted);border-radius:10px}
+#go{margin-top:12px;gap:12px;background:var(--blue);font-weight:650;color:light-dark(white,#0b1124);transition:filter .15s}
+#go:hover{filter:brightness(1.12)}
+#go:disabled{cursor:progress}
+#err{color:light-dark(#ad2914,#ffab96);font-size:14px}
+#err:not(:empty){margin-top:10px}
+.access{justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin-top:16px}
+.access svg{width:15px;height:15px}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);padding:23px 0}
+.leaving{opacity:0;transform:translateY(-8px)}
+@media(max-width:650px){
+ .meta span{display:none}.brand{gap:10px;font-size:14px}.brand strong{font-size:24px;padding-right:10px}
+ header{padding:10px 0}
+ main{padding:30px 0}
+ h1{font-size:clamp(45px,12vw,66px);max-width:9ch;margin:14px auto}
+ .lead{max-width:33ch}
+ #tiles{margin-bottom:14px}
+ footer{flex-direction:column;gap:2px;text-align:center;font-size:13px;padding:14px 0}
+ form{margin-top:24px}
+ input,#go{height:50px}#eye{inset-block:3px}
+}
+@media(max-height:680px){main{padding:20px 0}#tiles{margin-bottom:10px}h1{margin:10px auto}form{margin-top:16px}.access{margin-top:10px}footer{padding:10px 0}}
+@media(prefers-reduced-motion:reduce){#cover,#tiles i,#go{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<div id="cover">
+<canvas aria-hidden="true"></canvas>
+<header>
+  <div class="brand"><strong>UZH</strong> AI and Society</div>
+  <div class="meta"><span>Autumn Semester 2026</span><button type="button" id="theme" aria-label="Switch colour theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></div>
+</header>
+<main>
+  <div id="tiles" aria-hidden="true"></div>
+  <div class="kicker">AI DAN STUDY</div>
+  <h1>Can we clone <em>Dan?</em></h1>
+  <p class="lead">How closely can AI reproduce a real person’s judgments?</p>
+  <form id="f">
+    <label for="pw">Study password</label>
+    <div class="field">
+      <input id="pw" type="password" required autocomplete="current-password" placeholder="Enter password" aria-describedby="err">
+      <button type="button" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3L21 21" visibility="hidden"/></svg></button>
+    </div>
+    <p id="err" role="alert"></p>
+    <button type="submit" id="go"><span>Explore findings</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <p class="access"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private access · Encrypted study</p>
+  </form>
+</main>
+<footer><span>Elia Wyrsch &amp; Michael Ebling</span><span>University of Zurich</span></footer>
+</div>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+const cover=$('cover'),pw=$('pw'),go=$('go'),err=$('err');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const system=matchMedia('(prefers-color-scheme: dark)');
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+let dark=system.matches,manual=false,frame,width,height,x=-500,y=-500;
+function theme(){
+  document.documentElement.style.colorScheme=dark?'dark':'light';
+  $('theme').setAttribute('aria-label',dark?'Use light mode':'Use dark mode');
+  $('theme').querySelector('svg').innerHTML=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>':'<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>';
+  paint(0);
+}
+$('theme').onclick=()=>{manual=true;dark=!dark;theme()};
+system.onchange=()=>{if(!manual){dark=system.matches;theme()}};
+for(let i=0;i<30;i++){
+  const tile=document.createElement('i');
+  tile.style.setProperty('--i',i);
+  $('tiles').append(tile);
+}
+// A decorative ribbon on each edge. No answer data is loaded before unlock.
+function paint(t){
+  if(!ctx || !width)return;
+  const small=width<700;
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle=dark?'#94b7ff':'#163db8';
+  const reach=small?width*.24:width*.35;
+  for(const side of [-1,1]){
+    for(let i=0;i<reach;i+=small?6:10){
+      const u=i/reach,px=side<0?i:width-i;
+      const phase=u*5+side*.7+t*.00032;
+      const center=height*(small?.32:.49)+side*Math.sin(phase)*Math.min(height*.095,85);
+      ctx.globalAlpha=(small?.28:.56)*(1-u)**1.55;
+      ctx.beginPath();
+      for(let j=-16;j<=16;j++){
+        const py=center+j*(small?4:8)*(1+.6*Math.sin(phase+j*.075))+Math.sin(phase*1.7+j*.11)*32;
+        const dx=px-x,dy=py-y,push=Math.max(0,1-Math.hypot(dx,dy)/145)**2;
+        const r=(small?1:1.55)*(1-u*.46)+push;
+        ctx.moveTo(px+dx*push+r,py+dy*push);
+        ctx.arc(px+dx*push,py+dy*push,r,0,Math.PI*2);
+      }
+      ctx.fill();
+    }
+  }
+}
+function resize(){
+  width=canvas.clientWidth;height=canvas.clientHeight;
+  const scale=Math.min(devicePixelRatio,2);
+  canvas.width=width*scale;canvas.height=height*scale;
+  ctx?.setTransform(scale,0,0,scale,0,0);paint(0);
+}
+function animate(t){
+  if(!cover.isConnected || reduced.matches)return;
+  paint(t);frame=requestAnimationFrame(animate);
+}
+function motion(){cancelAnimationFrame(frame);paint(0);if(!reduced.matches)frame=requestAnimationFrame(animate)}
+cover.onpointermove=e=>{x=e.pageX;y=e.pageY};
+cover.onpointerleave=()=>{x=y=-500};
+const observer=new ResizeObserver(resize);
+observer.observe(cover);reduced.onchange=motion;theme();motion();
+$('eye').onclick=()=>{
+  const show=pw.type==='password';
+  pw.type=show?'text':'password';
+  $('eye').setAttribute('aria-label',show?'Hide password':'Show password');
+  $('slash').setAttribute('visibility',show?'visible':'hidden');
+};
+pw.oninput=()=>{err.textContent='';pw.removeAttribute('aria-invalid')};
+const S="__SALT__",I="__IV__",C="__CT__",N=__ITER__;
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  if(go.disabled)return;
+  go.disabled=true;go.firstElementChild.textContent='Opening…';err.textContent='';
+  let html;
+  try{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.value),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(S),iterations:N,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(I)},key,bytes(C)));
+  }catch(error){
+    const wrong=error.name==='OperationError';
+    err.textContent=wrong?'Couldn’t unlock the study. Check the password and try again.':'This browser couldn’t open the study. Try a secure connection or another browser.';
+    go.disabled=false;go.firstElementChild.textContent='Explore findings';
+    if(wrong){pw.setAttribute('aria-invalid','true');pw.focus();pw.select()}
+    return;
+  }
+  pw.value='';cover.classList.add('leaving');
+  cancelAnimationFrame(frame);observer.disconnect();system.onchange=reduced.onchange=null;
+  if(!reduced.matches)await new Promise(resolve=>setTimeout(resolve,280));
+  document.open();document.write(html);document.close();
+};
+})();
+</script>
+</body>
+</html>

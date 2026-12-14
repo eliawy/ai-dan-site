@@ -18,3 +18,5 @@ Keep `layout.css` and `layout.js` next to `encrypt.py`. The build embeds them
 before encryption, so the published page remains self-contained. Rebuild
 `index.html` after changing either file. Keep the editable study HTML outside
 this public repository.
+
+The public cover lives in `login.html`. It is a build template. Edit it there and rebuild to update the password screen. Keep study data out of the template.
