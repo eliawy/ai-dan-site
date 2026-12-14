@@ -1,0 +1,65 @@
+/* Keep section links reachable without horizontal scrolling. */
+main .tabs a .short-tab { display:none }
+#spot { scroll-margin-top: 6rem }
+#spot h3:focus, #spot .res:focus { outline:none }
+#spot .opt:focus-visible, #spot .btn:focus-visible, main .tabs a:focus-visible {
+  outline:3px solid currentColor; outline-offset:3px
+}
+#spot .opt { text-align:left; line-height:1.48; align-self:stretch }
+#spot .opt small { display:block; font-weight:700; margin-bottom:.35rem }
+#spot .opt:not(:disabled) { cursor:pointer }
+#spot .opt.pick { box-shadow:inset 0 0 0 2px currentColor }
+#spot .res:not(:empty) { border-top:1px solid #8993aa70; padding-top:16px; margin-top:18px }
+#spot .ctl button { min-height:46px }
+#spot .gh { font-variant-numeric:tabular-nums }
+#answer details.recap { margin:1.4rem 0; border-block:1px solid #8993aa70 }
+#answer details.recap summary { display:flex; align-items:center; justify-content:space-between; cursor:pointer; min-height:48px; font-weight:700 }
+#answer details.recap summary::after { content:'+' }
+#answer details.recap[open] summary::after { content:'−' }
+@media(max-width:760px){
+  main .tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; padding:6px 0; overflow:visible }
+  main .tabs a { display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding:4px 0; min-width:0; min-height:44px; font-size:clamp(12px,3.45vw,15px); line-height:1.2; white-space:normal; text-align:center; border-radius:14px }
+  main .tabs a .full-tab { display:none }
+  main .tabs a .short-tab { display:inline }
+  #spot.game { padding:clamp(12px,4vw,20px); border-radius:18px; scroll-margin-top:74px }
+  #spot .opts { display:grid; grid-template-columns:1fr; gap:12px }
+  #spot .opt { padding:14px; font-size:1rem; line-height:1.48; border-radius:14px; scroll-margin-block:76px 20px }
+  #spot .opt small { font-size:.875rem }
+  #spot h3 { font-size:1.16rem; line-height:1.35; margin:12px 0 18px }
+  #spot .ctl button, #spot > button { width:100%; min-height:48px }
+  #spot .res { line-height:1.5; scroll-margin-top:76px }
+  body:not(.navopen) #secbtn.reading { visibility:hidden; pointer-events:none }
+  #answer .stats { grid-template-columns:1fr; gap:10px; margin:22px 0 }
+  #answer .stats > div { display:grid; grid-template-columns:minmax(76px,26%) 1fr; column-gap:12px; align-items:center; padding:12px 0; border-top-width:2px }
+  #answer .stats > div > :first-child { grid-row:1/3; font-size:clamp(22px,6.2vw,32px); line-height:1.2; margin:0 }
+  #answer .stats > div > :nth-child(2) { grid-column:2; margin:0 }
+  #rq1 .build .sw { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  #rq1 .sw button { min-width:0; width:100%; padding:10px; line-height:1.35; white-space:normal }
+  #rq1 .sw button:last-child:nth-child(odd) { grid-column:1/-1 }
+  #rq1 .build .out { display:block }
+  #rq1 .build .msg { margin-top:8px }
+  #rq1 .build .score { white-space:nowrap }
+  #simile svg[viewBox="0 0 400 580"] .y2link { display:none }
+  #sy2-pills { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:4px; padding:2px 0; scrollbar-width:thin }
+  #sy2-pills li { flex:none }
+  #sy2-pills li button { box-sizing:border-box; min-width:44px; min-height:44px; padding:6px 10px; white-space:nowrap }
+  #sy2-pills li button span { display:inline }
+}
+@media(max-width:360px){
+  main .tabs { grid-template-columns:1fr 1.23fr .9fr .87fr }
+  #rq1 .build { padding:12px }
+}
+#spot .opt.ai { opacity:1 }
+#spot .opt.dan small, #spot .res b.y { color:light-dark(#963600,#ffb989) }
+#spot .ctl .btn { box-sizing:border-box }
+#answer .strip-cap { font-size:1rem; line-height:1.5 }
+@media(max-width:760px) {
+  #simile .seg { display:flex; flex-wrap:wrap; min-width:0; max-width:100%; box-sizing:border-box; border-radius:16px }
+  #simile .seg button { flex:1 1 108px; box-sizing:border-box; justify-content:center; text-align:center; line-height:1.2; padding:8px; min-height:44px; border-radius:12px }
+  #answer .key { margin-bottom:12px }
+  #answer > .cap { line-height:1.45; margin-bottom:18px }
+  #answer .strip-pin { padding:12px 10px }
+  #spot .opt:disabled { cursor:default }
+}
+main code, main .tab a { overflow-wrap:anywhere }
+main code { white-space:pre-wrap }

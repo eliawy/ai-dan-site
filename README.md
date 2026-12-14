@@ -13,3 +13,8 @@ AIDAN_PW='the password' python3 encrypt.py <unencrypted site.html> index.html
 ```
 
 The unencrypted site is never committed here. `encrypt.py` needs the Python `cryptography` package.
+
+Keep `layout.css` and `layout.js` next to `encrypt.py`. The build embeds them
+before encryption, so the published page remains self-contained. Rebuild
+`index.html` after changing either file. Keep the editable study HTML outside
+this public repository.

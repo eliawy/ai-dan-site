@@ -8,6 +8,7 @@ the salt, the nonce, the ciphertext and a small password form that decrypts in t
 (Web Crypto). The password is read from the environment and is never written anywhere.
 """
 import base64, os, sys
+from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -17,7 +18,21 @@ src, out = sys.argv[1:3]
 pw = os.environ.get('AIDAN_PW')
 if not pw:
     sys.exit('Set AIDAN_PW to the password.')
-plain = open(src, 'rb').read()
+# Bundle the responsive layout before encryption so the page stays standalone.
+root = Path(__file__).parent
+html = Path(src).read_text(encoding='utf-8')
+for tag, name, ext in [('style', 'head', 'css'), ('script', 'body', 'js')]:
+    marker = f'</{name}>'
+    content = (root / f'layout.{ext}').read_text(encoding='utf-8')
+    addition = f'<{tag} id="responsive-{ext}">\n{content}\n</{tag}>\n'
+    if f'id="responsive-{ext}"' in html:
+        start = html.index(f'<{tag} id="responsive-{ext}">')
+        html = html[:start] + html[html.index(f'</{tag}>', start) + len(tag) + 3:]
+    before, end, after = html.rpartition(marker)
+    if not end:
+        sys.exit(f'Missing {marker} in source')
+    html = before + addition + end + after
+plain = html.encode('utf-8')
 salt, iv = os.urandom(16), os.urandom(12)
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.encode('utf-8'))
 ct = AESGCM(key).encrypt(iv, plain, None)
@@ -31,7 +46,7 @@ page = '''<!DOCTYPE html>
 <style>
 :root{color-scheme:light dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:light-dark(#fff,#0E1020);color:light-dark(#0E1020,#E9EBF5)}
-form{width:min(400px,calc(100% - 40px));padding:28px;border:2px solid light-dark(#0E1020,#E9EBF5);border-radius:20px}
+form{box-sizing:border-box;width:min(400px,calc(100% - 40px));padding:28px;border:2px solid light-dark(#0E1020,#E9EBF5);border-radius:20px}
 h1{font-size:26px;line-height:1.2;margin:0 0 6px;color:light-dark(#0028A5,#8FA6FF)}
 p{margin:0 0 18px;color:light-dark(#474B5E,#B9BDD6);font-size:16px}
 label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
