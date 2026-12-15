@@ -65,7 +65,7 @@ main code, main .tab a { overflow-wrap:anywhere }
 main code { white-space:pre-wrap }
 
 #blind-test .game { margin-top:20px }
-#blind-test > .cap { max-width:52ch }
+#blind-test > .cap { width:100%; max-width:none; justify-self:stretch }
 @media(max-width:760px){
   main .tabs a { overflow-wrap:normal; line-height:1.05 }
   #blind-test { padding-top:18px }
