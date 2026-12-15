@@ -12,7 +12,7 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Source Sans 3",system-ui,sans-serif}
 #cover{isolation:isolate;position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0 clamp(18px,5vw,90px);transition:opacity .27s,transform .27s}
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-header,footer,.brand,.meta,.access,button{display:flex;align-items:center}
+header,footer,.brand,.meta,button{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:12px}
 header{padding:clamp(16px,3.3vh,38px) 0;border-bottom:1px solid var(--rule)}
 .brand{gap:16px;font-size:15px;font-weight:600}
@@ -24,11 +24,6 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke
 #theme{border:1px solid var(--rule);border-radius:50%;color:var(--ink)}
 #theme:hover,#eye:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
 main{margin:auto;width:100%;padding:clamp(32px,6vh,80px) 0;text-align:center}
-#tiles{display:flex;justify-content:center;gap:clamp(2px,.34vw,5px);margin-bottom:21px}
-#tiles i{width:clamp(5px,.58vw,9px);aspect-ratio:1;border-radius:2px;background:var(--blue);animation:arrive .6s both;animation-delay:calc(var(--i)*23ms)}
-#tiles i:nth-child(5n+1):not(:first-child){margin-left:5px}
-#tiles i:nth-child(5n){background:var(--accent)}
-@keyframes arrive{from{opacity:0;transform:translateY(9px) rotate(30deg)}}
 .kicker{font-size:14px;letter-spacing:.15em;font-weight:700;color:var(--blue)}
 h1{font-size:clamp(44px,7vw,84px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:20px auto 18px;text-wrap:balance}
 h1 span{color:var(--blue);white-space:nowrap}
@@ -46,8 +41,6 @@ input::placeholder{color:light-dark(#65718b,#a7b1cc)}
 #go:disabled{cursor:progress}
 #err{color:light-dark(#ad2914,#ffab96);font-size:14px}
 #err:not(:empty){margin-top:10px}
-.access{justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin-top:16px}
-.access svg{width:15px;height:15px}
 footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);padding:23px 0}
 .leaving{opacity:0;transform:translateY(-8px)}
 @media(max-width:650px){
@@ -56,13 +49,12 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);paddin
  main{padding:30px 0}
  h1{font-size:clamp(45px,12vw,66px);max-width:10ch;margin:14px auto}
  .lead{max-width:33ch}
- #tiles{margin-bottom:14px}
  footer{flex-direction:column;gap:2px;text-align:center;font-size:13px;padding:14px 0}
  form{margin-top:24px}
  input,#go{height:50px}#eye{inset-block:3px}
 }
-@media(max-height:680px){main{padding:20px 0}#tiles{margin-bottom:10px}h1{margin:10px auto}form{margin-top:16px}.access{margin-top:10px}footer{padding:10px 0}}
-@media(prefers-reduced-motion:reduce){#cover,#tiles i,#go{animation:none;transition:none}}
+@media(max-height:680px){main{padding:20px 0}h1{margin:10px auto}form{margin-top:16px}footer{padding:10px 0}}
+@media(prefers-reduced-motion:reduce){#cover,#go{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -73,7 +65,6 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);paddin
   <div class="meta"><span>Autumn Semester 2026</span><button type="button" id="theme" aria-label="Switch colour theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></div>
 </header>
 <main>
-  <div id="tiles" aria-hidden="true"></div>
   <div class="kicker">AI DAN STUDY</div>
   <h1>Can we clone <span>Dan?</span></h1>
   <p class="lead">How closely can AI reproduce a real person’s judgments?</p>
@@ -85,7 +76,6 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);paddin
     </div>
     <p id="err" role="alert"></p>
     <button type="submit" id="go"><span>Explore findings</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-    <p class="access"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private access · Encrypted study</p>
   </form>
 </main>
 <footer><span>Elia Wyrsch &amp; Michael Ebling</span><span>University of Zurich</span></footer>
@@ -106,11 +96,6 @@ function theme(){
 }
 $('theme').onclick=()=>{manual=true;dark=!dark;theme()};
 system.onchange=()=>{if(!manual){dark=system.matches;theme()}};
-for(let i=0;i<30;i++){
-  const tile=document.createElement('i');
-  tile.style.setProperty('--i',i);
-  $('tiles').append(tile);
-}
 // A decorative ribbon on each edge. No answer data is loaded before unlock.
 function paint(t){
   if(!ctx || !width)return;
