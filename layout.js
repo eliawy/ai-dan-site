@@ -5,7 +5,7 @@
   const sections = document.getElementById('secbtn');
 
   for (const link of tabs?.querySelectorAll('a') || []) {
-    const label = {'#simile':'Simile','#doubts':'Limits'}[link.hash];
+    const label = {'#quiz':'Spot Dan','#simile':'Simile','#doubts':'Limits'}[link.hash];
     if (!label) continue;
     const full = document.createElement('span');
     full.className = 'full-tab';
