@@ -41,7 +41,7 @@
       }
       sections.classList.toggle('reading',visible.size > 0);
     },{rootMargin:'0px 0px 64px'});
-    for (const block of document.querySelectorAll('#spot, #sy2, #sy3, #strip')) observer.observe(block);
+    for (const block of document.querySelectorAll('#spot, #sy2, #sy3, .walk, #strip')) observer.observe(block);
   }
 
   // Handle replaced cards after the original quiz handler has rendered the round.
